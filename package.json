@@ -1,0 +1,44 @@
+{
+  "name": "autodocs",
+  "productName": "AutoDocs 서류정리",
+  "version": "1.2.0",
+  "description": "대출 서류 자동 정리",
+  "main": "main.js",
+  "author": "DANJI LAB",
+  "dependencies": {
+    "onnxruntime-node": "^1.31.1",
+    "ppu-paddle-ocr": "^6.7.1",
+    "@napi-rs/canvas-win32-x64-msvc": "1.2.1"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.danjilab.autodocs",
+    "productName": "AutoDocs 서류정리",
+    "extraResources": [
+      {
+        "from": "models",
+        "to": "models"
+      }
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "ui-version.json",
+      "icon.png",
+      "vendor/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    }
+  }
+}
